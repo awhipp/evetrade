@@ -135,6 +135,14 @@ export function TradingTable({
     return value ?? '';
   }, []);
 
+  // Handle keyboard navigation for rows
+  const handleRowKeyDown = useCallback((event, row, idx) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      onRowClick?.(row, idx);
+    }
+  }, [onRowClick]);
+
   if (!data || data.length === 0) {
     return (
       <div className="trading-table-wrapper">
@@ -196,7 +204,11 @@ export function TradingTable({
               <tr
                 key={row['Item ID'] || idx}
                 onClick={() => onRowClick?.(row, idx)}
+                onKeyDown={(e) => handleRowKeyDown(e, row, idx)}
                 className={onRowClick ? 'clickable' : ''}
+                tabIndex={onRowClick ? 0 : undefined}
+                role={onRowClick ? 'button' : undefined}
+                aria-label={onRowClick ? `View details for ${row['Item Name'] || 'item'}` : undefined}
               >
                 {columns.filter(c => c.visible !== false).map(col => (
                   <td key={col.key} className={col.className || ''}>
@@ -384,6 +396,21 @@ export function TradingTable({
 
         table.trading-table tbody tr.clickable {
           cursor: pointer;
+        }
+
+        table.trading-table tbody tr.clickable:focus {
+          outline: 2px solid #00d4ff;
+          outline-offset: -2px;
+        }
+
+        table.trading-table tbody tr.clickable:focus:not(:focus-visible) {
+          outline: none;
+        }
+
+        table.trading-table tbody tr.clickable:focus-visible {
+          outline: 2px solid #00d4ff;
+          outline-offset: -2px;
+          background: rgba(0, 212, 255, 0.1);
         }
 
         .dt-info {
