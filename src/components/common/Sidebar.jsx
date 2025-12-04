@@ -288,7 +288,7 @@ export function MobileNav() {
                   className="flex flex-col items-center justify-center gap-0.5 min-w-[64px] min-h-[48px] px-2 py-1.5 rounded-xl text-text-secondary active:bg-white/10 transition-colors focus:ring-2 focus:ring-accent-cyan focus:ring-offset-2 focus:ring-offset-space-dark focus:outline-none"
                 >
                   <NavIcon path={item.icon} className="w-6 h-6" />
-                  <span className="text-[10px] font-medium">{item.label}</span>
+                  <span className="text-xs font-medium">{item.label}</span>
                 </button>
               );
             }
@@ -314,7 +314,7 @@ export function MobileNav() {
                     <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 bg-accent-cyan rounded-full" />
                   )}
                 </div>
-                <span className={`text-[10px] font-medium ${isActive ? 'text-accent-cyan' : ''}`}>{item.label}</span>
+                <span className={`text-xs font-medium ${isActive ? 'text-accent-cyan' : ''}`}>{item.label}</span>
               </Link>
             );
           })}
